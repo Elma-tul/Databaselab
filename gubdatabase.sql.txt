@@ -1,0 +1,71 @@
+DROP DATABASE IF EXISTS GUB;
+CREATE DATABASE GUB;
+USE GUB;
+
+	CREATE TABLE COUNTRY (
+    CountryId INT PRIMARY KEY,
+    CountryName VARCHAR(100) NOT NULL UNIQUE,
+    Continent VARCHAR(50),
+    Currency VARCHAR(50) NOT NULL
+	);
+    
+    CREATE TABLE DEPARTMENT (
+    DepartmentId INT PRIMARY KEY,
+    DeptName VARCHAR(100) NOT NULL,
+    CountryId INT NOT NULL,
+    FOREIGN KEY (CountryId) REFERENCES COUNTRY(CountryId)
+	);    
+    
+    CREATE TABLE EMPLOYEE (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50) NOT NULL,
+    DeptId INT NOT NULL,
+    FOREIGN KEY (DeptId) REFERENCES DEPARTMENT(DepartmentId)
+	);
+    
+    CREATE TABLE FOLDER (
+    FolderId INT PRIMARY KEY,
+    EmpId INT NOT NULL,
+    AccessType ENUM('Read', 'Write', 'Full') NOT NULL,
+    FOREIGN KEY (EmpId) REFERENCES EMPLOYEE(EmpID)
+	);
+    
+    INSERT INTO COUNTRY VALUES
+		(1, 'Bangladesh', 'Asia', 'Taka'),
+		(2, 'USA', 'North America', 'Dollar'),
+		(3, 'UK', 'Europe', 'Pound'),
+		(4, 'Japan', 'Asia', 'Yen'),
+		(5, 'Canada', 'North America', 'Dollar');
+    
+    INSERT INTO DEPARTMENT VALUES
+		(101, 'CSE', 1),
+		(102, 'EEE', 2),
+		(103, 'HR', 3),
+		(104, 'Finance', 4),
+		(105, 'Marketing', 1);
+    
+    INSERT INTO EMPLOYEE VALUES
+		(1001, 'ELMA', 101),
+		(1002, 'AYESHA', 102),
+		(1003, 'JOTY', 103),
+		(1004, 'PRANTO', 104),
+		(1005, 'PRINCE', 105);
+    
+    INSERT INTO FOLDER VALUES
+		(1, 1001, 'Full'),
+		(2, 1002, 'Read'),
+		(3, 1003, 'Write'),
+		(4, 1004, 'Full'),
+		(5, 1005, 'Read');
+    
+	DESCRIBE COUNTRY;
+	SELECT * FROM COUNTRY;
+
+	DESCRIBE DEPARTMENT;
+	SELECT * FROM DEPARTMENT;
+
+	DESCRIBE EMPLOYEE;
+	SELECT * FROM EMPLOYEE;
+
+	DESCRIBE FOLDER;
+	SELECT * FROM FOLDER;
